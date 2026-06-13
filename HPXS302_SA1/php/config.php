@@ -1,0 +1,1 @@
+define('APP_URL', 'http://localhost/Lastname_Firstname_HPXS302_SA1');

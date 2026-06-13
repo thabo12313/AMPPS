@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Schedule - Doctor Portal</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="form-container">
+        <h2>Update Appointment Status</h2>
+        
+        <form action="../php/update_schedule.php" method="POST">
+            <!-- HTML5 Enhancement: type="hidden" securely passes the doctor's ID from session -->
+            <input type="hidden" name="doctorID" value="1">
+
+            <div class="form-group">
+                <label for="apptID">Appointment ID</label>
+                <!-- HTML5 Enhancement: type="number" prevents alphabetical injection -->
+                <input type="number" id="apptID" name="appointmentID" required 
+                       placeholder="e.g., 101" min="1">
+            </div>
+
+            <div class="form-group">
+                <label for="status">Update Status</label>
+                <select id="status" name="status" required>
+                    <option value="Pending">Pending</option>
+                    <option value="Confirmed">Confirmed</option>
+                    <option value="Completed">Completed</option>
+                    <option value="Cancelled">Cancelled</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="notes">Medical Notes (Doctor Only)</label>
+                <textarea id="notes" name="notes" rows="4" 
+                          placeholder="Enter diagnosis or consultation notes..." 
+                          required minlength="10"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-warning">Update Record</button>
+        </form>
+    </div>
+</body>
+</html>

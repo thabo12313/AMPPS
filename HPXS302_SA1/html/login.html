@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Hospital System</title>
+    <!-- Q7.1: Link to main stylesheet -->
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="form-container">
+        <h2>System Login</h2>
+        <p style="text-align:center; color:gray;">Access your patient, doctor, or admin panel</p>
+        
+        <!-- Form matches PHP auth.php $_POST['username'] and $_POST['password'] -->
+        <form id="login-form" action="../php/auth.php" method="POST">
+            <div class="form-group">
+                <label for="username">Username / ID</label>
+                <!-- Q7.1: autocomplete="off" prevents browser from caching sensitive data -->
+                <!-- Q7.1: required prevents empty submission -->
+                <input type="text" id="username" name="username" required 
+                       placeholder="Enter your username" autocomplete="off">
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password</label>
+                <!-- Q7.1: type="password" visually masks the input -->
+                <!-- Q7.1: minlength enforces backend validation policy -->
+                <input type="password" id="password" name="password" 
+                       required minlength="6" 
+                       placeholder="Enter secure password" autocomplete="off">
+                <small style="color:gray;">Must be at least 6 characters</small>
+            </div>
+            
+            <!-- Error container: Hidden by default, shown dynamically by JS if validation fails -->
+            <div id="login-error" class="error-message"></div>
+
+            <button type="submit" class="btn">Sign In</button>
+        </form>
+    </div>
+
+    <!-- Q9: Link to JavaScript validation script -->
+    <script src="../js/validation.js"></script>
+</body>
+</html>
